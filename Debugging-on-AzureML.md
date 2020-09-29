@@ -13,12 +13,15 @@ logging.info(f"rpdb is handling traps. To debug: identify the main runner.py pro
 ```
 This is already done by the InnerEye toolbox, just adding here for completeness.
 
-# Identifying the AzureML node that runs your job  
+## Identifying the AzureML node that runs your job  
 * From the "Details" tab in the run's page, note the Run ID, then click on the target name under
 "Compute target".
 * Click on the "Nodes" tab, and identify the node whose "Current run ID" is that of your run.
-* Copy the contents of the "Connection string" column for that node to the clipboard (`ssh user@...`) and execute it in a shell. You need to have ssh installed obviously.
+* Copy the contents of the "Connection string" column for that node to the clipboard (`ssh user@...`) and execute it in a shell. You need to have `ssh` installed obviously.
 * Type "bash" for a nicer command shell (optional).
+
+
+## Debugging with `pdb`
 * Run `sudo docker ps` to see if Docker is running. You should see an output that lists 1 Docker container ID.
 * Identify the main python process with a command such as
 ```shell script
@@ -32,10 +35,35 @@ kill -TRAP nnnn
 nc 127.0.0.1 4444
 ```
 where `nnnn` is the process identifier. If the python process is in a state where it can
-accept the connection, the "nc" command will print a prompt from which you can issue pdb
+accept the connection, the "nc" command will print a prompt from which you can issue `pdb`
 commands.
 
 Notes:
 * The last step (`kill` and `nc`) can be successfully issued at most once for a given process.
 Thus if you might want a colleague to carry out the debugging, think carefully before
 issuing these commands yourself.
+
+## Inside `pdb`
+[PDB doc](https://docs.python.org/3/library/pdb.html)
+
+Quick summary:
+- `w` for `where`, full stack trace
+- `u` and `d` for `up` and `down`, go one frame up/down
+- `s` for `step`, execute one step
+- `help`
+
+## Debug in interactive session inside the Docker container
+- Run `sudo docker ps` to see the container ID.
+- Run `sudo docker exec -it <containerID> /bin/bash` to start bash inside the container
+- Install additional tools: 
+```shell script
+apt-get update
+apt-get install htop gdb vim netcat
+```
+- Run `htop` to see a multi-CPU utilization chart and info
+- Run the `kill`/`nc` as described above
+
+## General diagnostics
+- Run `top` to see if there's a Python process running
+- Run `nvidia-smi` to check GPU status
+
