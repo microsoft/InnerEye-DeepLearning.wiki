@@ -2,5 +2,5 @@
 
 We will add information about how to best use our codebase here.
 
-[Tuning segmentation models](Adjusting-and-tuning-a-segmentation-model)
-[Debugging jobs on AzureML](Debugging-on-AzureML)
+- [Tuning segmentation models](Adjusting-and-tuning-a-segmentation-model)
+- [Debugging jobs on AzureML](Debugging-on-AzureML)
