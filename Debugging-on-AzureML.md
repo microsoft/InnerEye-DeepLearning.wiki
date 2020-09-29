@@ -70,11 +70,21 @@ apt-get install htop gdb vim netcat
 - Install `gdb`
 - Install `pip install cython`
 - Execute `which python`. This will print something like `/azureml-envs/azureml_1234abc/bin/python`
-- Using `vim` or a reasonable editor, edit `~/.gdbinit` and add this line:
+- Using `vim` or a reasonable editor, edit `~/.gdbinit` and add this line (replacing `azureml_1234abc` with the folder where your
+Python resides)
 ```
 source /azureml-envs/azureml_1234abc/lib/python-3.7/site-packages/Cython/Debugger/libpython.py
 ```
-- Start `gdb` via `gdb python nnn`, where `nnn` is the process ID of the Python job.
+- Start `gdb` via `gdb python nnn`, where `nnn` is the process ID of the Python job (check via `top`)
+
+## Inside of `gdb`
+- `py-bt` to get a trace of where the process presently is
+- `info th` to see which threads are running
+- `thread 2` to switch to thread 2, then you can run `py-bt` to see where thread is
+- Traces are printed out with innermost stackframe at top
+- Watch out for "Waiting for the GIL" at the top of the stacktrace - this would indicate thread contention, 
+- `py-up` to move up the stack
+- `c` to continue running, Ctrl-C to interrupt
 
 ## General diagnostics
 - Run `top` to see if there's a Python process running
