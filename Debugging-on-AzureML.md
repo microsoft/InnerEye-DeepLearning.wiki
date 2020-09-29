@@ -52,6 +52,8 @@ Quick summary:
 - `s` for `step`, execute one step
 - `help`
 
+When exiting that via Ctrl-C, the process will be stuck at PDB prompt, and we can't re-connect, so have to kill the job.
+
 ## Debug in interactive session inside the Docker container
 - Run `sudo docker ps` to see the container ID.
 - Run `sudo docker exec -it <containerID> /bin/bash` to start bash inside the container
@@ -62,6 +64,17 @@ apt-get install htop gdb vim netcat
 ```
 - Run `htop` to see a multi-CPU utilization chart and info
 - Run the `kill`/`nc` as described above
+
+## Installing `gdb`
+- Go inside the Docker container as described above.
+- Install `gdb`
+- Install `pip install cython`
+- Execute `which python`. This will print something like `/azureml-envs/azureml_1234abc/bin/python`
+- Using `vim` or a reasonable editor, edit `~/.gdbinit` and add this line:
+```
+source /azureml-envs/azureml_1234abc/lib/python-3.7/site-packages/Cython/Debugger/libpython.py
+```
+- Start `gdb` via `gdb python nnn`, where `nnn` is the process ID of the Python job.
 
 ## General diagnostics
 - Run `top` to see if there's a Python process running
