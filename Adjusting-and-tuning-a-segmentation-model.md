@@ -21,7 +21,7 @@ In particular if your scans cover a large body area with only a small area of fo
 
 # Present defaults
 We built the Prostate segmentation models on [Azure ND24](https://docs.microsoft.com/en-us/azure/virtual-machines/nd-series) VMs. Those have 4
-Tesla P40 GPUs with particularly large VRAM, 24 GB per GPU and 448 GB of system RAM. For these GPUs, we use
+Tesla P40 GPUs with particularly large VRAM, 24 GB per GPU, and 448 GB of system RAM. For these GPUs, we use
 - `crop_size=(64, 224, 224)`
 - `train_batch_size=8`
 
