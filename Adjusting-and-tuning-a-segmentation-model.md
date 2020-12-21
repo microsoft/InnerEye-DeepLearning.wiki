@@ -1,7 +1,8 @@
-# Essential parameters
+# Essential parameters to tune
+- `class_weights`: When sampling image patches for training the UNet, how often should those patches be centered around foreground voxels of a specific class?
+- `feature_channels`: This parameter has the largest impact on the capacity of the learned model. You should monitor the curves for training and validation set loss - if you see training loss going down ever further, but validation loss going up, try decreasing the `feature_channels`.
 - `train_batch_size`: How many image patches are fed through the model at one time during training?
 - `crop_size`: How large are the image patches that are fed into the model?
-- `class_weights`: When sampling image patches for training the UNet, how often should those patches be centered around foreground voxels of a specific class?
 
 ## Background: Patch sampling
 Segmentation models are trained on equally shaped crops (patches) that are taken from the raw image. The raw images for different patients can have different sizes, but we can only feed equally shaped patches into the model for training. How are those patches chosen?
